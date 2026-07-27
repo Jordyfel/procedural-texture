@@ -56,7 +56,7 @@ func _get_name() -> String:
 
 func _get_side_length() -> int:
 	var end:= point_1.max(point_2.max(point_3))
-	return ceil(maxf(end.x, end.y))
+	return ceili(maxf(end.x, end.y))
 
 
 func _get_shape_data_float_count() -> int:

@@ -49,7 +49,7 @@ func _get_name() -> String:
 
 
 func _get_side_length() -> int:
-	return ceil(max(top_length, bottom_length, height))
+	return ceili(maxf(maxf(top_length, bottom_length), height))
 
 
 func _get_shape_data_float_count() -> int:

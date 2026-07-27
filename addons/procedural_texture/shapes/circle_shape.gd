@@ -17,4 +17,4 @@ func _get_name() -> String:
 
 
 func _get_side_length() -> int:
-	return ceil(radius * 2)
+	return ceili(radius * 2)

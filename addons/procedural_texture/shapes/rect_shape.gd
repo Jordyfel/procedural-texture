@@ -23,7 +23,7 @@ func _set_parameter(
 				return
 
 			var data_start: int = slice_accums.get_or_add(&"shape_data_count", 0)
-			var uv_rect: Vector2 = rect / max(rect.x, rect.y) / 2
+			var uv_rect: Vector2 = rect / maxf(rect.x, rect.y) / 2
 			param.encode_float(data_start * 4 + 0, uv_rect.x)
 			param.encode_float(data_start * 4 + 4, uv_rect.y)
 			slice_accums[&"shape_data_count"] = data_start + _get_shape_data_float_count()
@@ -38,7 +38,7 @@ func _get_name() -> String:
 
 
 func _get_side_length() -> int:
-	return ceil(max(rect.x, rect.y))
+	return ceili(maxf(rect.x, rect.y))
 
 
 func _get_shape_data_float_count() -> int:
