@@ -5,17 +5,17 @@ extends TextureNodeShape
 @export var point_1:= Vector2(0, 0):
 	set(value):
 		point_1 = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 @export var point_2:= Vector2(20, 0):
 	set(value):
 		point_2 = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 @export var point_3:= Vector2(10, 10):
 	set(value):
 		point_3 = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 
 func _set_parameter(

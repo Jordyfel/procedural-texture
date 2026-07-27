@@ -5,17 +5,17 @@ extends TextureNodeShape
 @export_range(0, 100, 0.01, "or_greater", "prefer_slider") var width:= 20.0:
 	set(value):
 		width = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 @export_range(0, 100, 0.01, "or_greater", "prefer_slider") var height:= 20.0:
 	set(value):
 		height = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 @export_range(-0.5, 0.5, 0.001, "or_greater", "prefer_slider") var skew:= 0.25:
 	set(value):
 		skew = value
-		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
+		emit_shape_changed()
 
 
 func _set_parameter(

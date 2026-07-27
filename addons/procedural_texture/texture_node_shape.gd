@@ -131,6 +131,15 @@ static func create(shape: Shape) -> TextureNodeShape:
 	return new_shape
 
 
+func emit_shape_changed() -> void:
+	material_parameters_changed.emit([
+		&"shape_rect",
+		&"shape_data",
+		&"shape_smoothing",
+		&"shape_rounding"
+	])
+
+
 func _set_parameter(
 	param_name: StringName,
 	param: PackedByteArray,
