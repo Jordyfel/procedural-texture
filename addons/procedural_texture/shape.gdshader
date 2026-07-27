@@ -11,7 +11,7 @@ const int AVG_STOPS = 4;
 const int SHAPE_CIRCLE = 0;                                 // TextureNodeShape.Shape
 const int SHAPE_RECTANGLE = 1;
 const int SHAPE_RHOMBUS = 2;
-const int SHAPE_ISOSCALES_TRAPEZOID = 3;
+const int SHAPE_ISOSCELES_TRAPEZOID = 3;
 const int SHAPE_PARALLELOGRAM = 4;
 const int SHAPE_EQUILATERAL_TRIANGLE = 5;
 const int SHAPE_TRIANGLE = 6;
@@ -153,7 +153,7 @@ float get_shape_signed_distance(vec2 uv, int index) {
 			vec2 b = vec2(shape_data[data_start], shape_data[data_start + 1]);
 			sd = sdRhombus(p, b);
 			break;
-		case SHAPE_ISOSCALES_TRAPEZOID:
+		case SHAPE_ISOSCELES_TRAPEZOID:
 			float r1 = shape_data[data_start];
 			float r2 = shape_data[data_start + 1];
 			float he = shape_data[data_start + 2];

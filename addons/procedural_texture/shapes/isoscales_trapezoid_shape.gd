@@ -1,5 +1,5 @@
 @tool
-class_name IsoscalesTrapezoidShape
+class_name IsoscelesTrapezoidShape
 extends TextureNodeShape
 
 @export_range(0, 100, 0.01, "or_greater", "prefer_slider") var top_length:= 20.0:
@@ -41,11 +41,11 @@ func _set_parameter(
 
 
 func _get_shape() -> Shape:
-	return Shape.ISOSCALES_TRAPEZOID
+	return Shape.ISOSCELES_TRAPEZOID
 
 
 func _get_name() -> String:
-	return "Isoscales Trapezoid"
+	return "Isosceles Trapezoid"
 
 
 func _get_side_length() -> int:

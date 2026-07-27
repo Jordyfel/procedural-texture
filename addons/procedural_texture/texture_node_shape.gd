@@ -6,7 +6,7 @@ enum Shape {
 	CIRCLE,
 	RECTANGLE,
 	RHOMBUS,
-	ISOSCALES_TRAPEZOID,
+	ISOSCELES_TRAPEZOID,
 	PARALLELOGRAM,
 	EQUILATERAL_TRIANGLE,
 	TRIANGLE,
@@ -111,8 +111,8 @@ static func create(shape: Shape) -> TextureNodeShape:
 			new_shape = RectShape.new()
 		Shape.RHOMBUS:
 			new_shape = RhombusShape.new()
-		Shape.ISOSCALES_TRAPEZOID:
-			new_shape = IsoscalesTrapezoidShape.new()
+		Shape.ISOSCELES_TRAPEZOID:
+			new_shape = IsoscelesTrapezoidShape.new()
 		Shape.PARALLELOGRAM:
 			new_shape = ParallelogramShape.new()
 		Shape.EQUILATERAL_TRIANGLE:
