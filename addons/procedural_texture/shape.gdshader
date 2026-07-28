@@ -15,6 +15,7 @@ const int SHAPE_ISOSCELES_TRAPEZOID = 3;
 const int SHAPE_PARALLELOGRAM = 4;
 const int SHAPE_EQUILATERAL_TRIANGLE = 5;
 const int SHAPE_TRIANGLE = 6;
+const int SHAPE_POLYGON = 7;
 
 const int MODE_SOLID_COLOR = 0;                             // TextureNodeShape.FillMode
 const int MODE_DISTANCE_GRADIENT = 1;
@@ -173,6 +174,24 @@ float get_shape_signed_distance(vec2 uv, int index) {
 			vec2 p1 = vec2(shape_data[data_start + 2], shape_data[data_start + 3]);
 			vec2 p2 = vec2(shape_data[data_start + 4], shape_data[data_start + 5]);
 			sd = sdTriangle(p, p0, p1, p2);
+			break;
+		case SHAPE_POLYGON:
+			// This one needs to be inlined.
+			int data_count = shape_data_count[index];
+			vec2 first = vec2(shape_data[data_start], shape_data[data_start + 1]);
+			float d = dot(p - first, p - first);
+			float s = 1.0;
+			for (int i = data_start, j = data_count - 2; i < data_count; j = i, i += 2) {
+				vec2 vj = vec2(shape_data[j], shape_data[j + 1]);
+				vec2 vi = vec2(shape_data[i], shape_data[i + 1]);
+				vec2 e = vj - vi;
+				vec2 w = p - vi;
+				vec2 b = w - e * clamp(dot(w, e) / dot(e, e), 0.0, 1.0);
+				d = min(d, dot(b, b));
+				bvec3 c = bvec3(p.y >= vi.y, p.y < vj.y, e.x * w.y > e.y * w.x);
+				if(all(c) || all(not(c))) s *= -1.0;
+			}
+			sd = s * sqrt(d);
 			break;
 	}
 

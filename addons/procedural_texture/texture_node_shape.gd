@@ -10,6 +10,7 @@ enum Shape {
 	PARALLELOGRAM,
 	EQUILATERAL_TRIANGLE,
 	TRIANGLE,
+	POLYGON,
 }
 
 # Keep in sync with constants in shape.gdshaderinc.
@@ -124,6 +125,8 @@ static func create(shape: Shape) -> TextureNodeShape:
 			new_shape = EquilateralTriangleShape.new()
 		Shape.TRIANGLE:
 			new_shape = TriangleShape.new()
+		Shape.POLYGON:
+			new_shape = PolygonShape.new()
 		_:
 			new_shape = CircleShape.new()
 
