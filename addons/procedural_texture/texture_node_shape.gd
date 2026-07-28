@@ -106,6 +106,8 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 func _init() -> void:
 	instance_count = (fill_enabled as int) + (outline_enabled as int)
+	gradient.changed.connect(_on_gradient_changed)
+	gradient.stop_count_changed.connect(_on_gradient_stop_count_changed)
 
 
 static func create(shape: Shape) -> TextureNodeShape:
