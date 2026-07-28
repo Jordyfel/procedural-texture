@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://0eu0skewaw3j" path="res://addons/procedural_texture/editor/procedural_texture_editor.gd" id="1_dxhmh"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oshtt"]
+blend_mode = 4
+
 [node name="ProceduralTextureEditor" type="EditorDock" unique_id=1162757015]
 offset_right = 800.0
 offset_bottom = 160.0
@@ -60,6 +63,7 @@ size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=403092471]
 unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_oshtt")
 layout_mode = 2
 size_flags_horizontal = 6
 expand_mode = 3
