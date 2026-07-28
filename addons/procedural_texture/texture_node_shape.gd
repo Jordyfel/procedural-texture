@@ -80,7 +80,12 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		rounding = value
 		material_parameters_changed.emit([&"shape_rounding"])
 
-@export var gradient:= OklabGradient.new()
+@export var gradient:= OklabGradient.new():
+	set(value):
+		gradient = value
+		if gradient != null:
+			gradient.changed.connect(_on_gradient_changed)
+			gradient.stop_count_changed.connect(_on_gradient_stop_count_changed)
 
 @export_range(0, 360, 0.001, "radians_as_degrees") var linear_gradient_rotation:= 0.0:
 	set(value):
@@ -136,7 +141,20 @@ func emit_shape_changed() -> void:
 		&"shape_rect",
 		&"shape_data",
 		&"shape_smoothing",
-		&"shape_rounding"
+		&"shape_rounding",
+	])
+
+
+func _on_gradient_changed() -> void:
+	material_parameters_changed.emit([&"gradient_colors", &"gradient_stops"])
+
+
+func _on_gradient_stop_count_changed() -> void:
+	material_parameters_changed.emit([
+		&"gradient_first_stop",
+		&"gradient_stop_count",
+		&"gradient_colors",
+		&"gradient_stops",
 	])
 
 

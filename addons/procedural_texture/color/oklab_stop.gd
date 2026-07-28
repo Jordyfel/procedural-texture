@@ -9,24 +9,31 @@ var color: Color
 	set(value):
 		l = value
 		color = oklch_to_srgb()
+		emit_changed()
 
 @export_range(0.0, 0.4, 0.001, "prefer_slider") var c: float:
 	set(value):
 		c = value
 		color = oklch_to_srgb()
+		emit_changed()
 
 @export_range(0.0, 360.0, 0.1, "prefer_slider") var h: float:
 	set(value):
 		h = value
 		color = oklch_to_srgb()
+		emit_changed()
 
 @export_range(0.0, 1.0, 0.001, "prefer_slider") var a: float:
 	set(value):
 		a = value
 		color = oklch_to_srgb()
+		emit_changed()
 
 
-@export_range(0.0, 1.0, 0.001, "prefer_slider") var stop: float
+@export_range(0.0, 1.0, 0.001, "prefer_slider") var stop: float:
+	set(value):
+		stop = value
+		emit_changed()
 
 
 func oklch_to_srgb() -> Color:
