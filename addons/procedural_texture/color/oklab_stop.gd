@@ -2,40 +2,59 @@
 class_name OklabStop
 extends Resource
 
-@export_custom(PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_READ_ONLY)
-var color: Color
+@export var color: Color:
+	set(value):
+		color = value
+		set_oklch()
+		emit_changed()
 
-@export_range(0.0, 1.0, 0.001, "prefer_slider") var l: float:
+
+@export_range(0.0, 1.0, 0.01) var l:= 1.0:
 	set(value):
 		l = value
-		color = oklch_to_srgb()
+		set_color()
 		emit_changed()
 
-@export_range(0.0, 0.4, 0.001, "prefer_slider") var c: float:
+@export_range(0.0, 0.4, 0.01) var c:= 0.0:
 	set(value):
 		c = value
-		color = oklch_to_srgb()
+		set_color()
 		emit_changed()
 
-@export_range(0.0, 360.0, 0.1, "prefer_slider") var h: float:
+@export_range(0.0, 360.0, 0.1) var h:= 0.0:
 	set(value):
 		h = value
-		color = oklch_to_srgb()
+		set_color()
 		emit_changed()
 
-@export_range(0.0, 1.0, 0.001, "prefer_slider") var a: float:
+@export_range(0.0, 1.0, 0.001) var a:= 1.0:
 	set(value):
 		a = value
-		color = oklch_to_srgb()
+		set_color()
 		emit_changed()
 
 
-@export_range(0.0, 1.0, 0.001, "prefer_slider") var stop: float:
+@export_range(0.0, 1.0, 0.001) var stop:= 0.0:
 	set(value):
 		stop = value
 		emit_changed()
 
 
-func oklch_to_srgb() -> Color:
+func set_oklch() -> void:
+	var oklch:= Oklab.oklab_to_oklch(Oklab.linear_to_oklab(color.srgb_to_linear()))
+
+	if not is_equal_approx(l, oklch.r):
+		l = oklch.r
+	if not is_equal_approx(c, oklch.g):
+		c = oklch.g
+	if not is_equal_approx(h, oklch.b):
+		h = oklch.b
+	if not is_equal_approx(a, oklch.a):
+		a = oklch.a
+
+
+func set_color() -> void:
 	var oklch:= Color(l, c, h, a)
-	return Oklab.oklab_to_linear(Oklab.oklch_to_oklab(oklch)).linear_to_srgb()
+	var new_color = Oklab.oklab_to_linear(Oklab.oklch_to_oklab(oklch)).linear_to_srgb()
+	if not color.is_equal_approx(new_color):
+		color = new_color
