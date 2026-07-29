@@ -12,13 +12,11 @@ extends Texture2D
 		width = value
 		_on_size_changed()
 
-@export var background_color:= Color.WHITE:
+@export var background_color:= OklchColor.new():
 	set(value):
 		background_color = value
-		if not initialized:
-			return
-
-		_redraw()
+		if background_color != null:
+			background_color.changed.connect(_on_background_color_changed)
 
 @export_storage var root_node: TextureNode
 @export_storage var shader: Shader
@@ -40,6 +38,7 @@ func _init() -> void:
 	dummy_source = RenderingServer.texture_2d_create(image)
 	texture = dummy_source
 	material = RenderingServer.material_create()
+	background_color.changed.connect(_on_background_color_changed)
 
 
 func setup() -> void:
@@ -51,12 +50,12 @@ func setup() -> void:
 func _initialize() -> void:
 	initialized = true
 	RenderingServer.material_set_shader(material, shader.get_rid())
-	var bg:= Oklab.linear_to_oklab(background_color.srgb_to_linear())
+	var bg:= background_color.get_oklab_pma()
 	texture = RenderingServer.texture_drawable_create(
 		width,
 		height,
 		RenderingServer.TEXTURE_DRAWABLE_FORMAT_RGBA8,
-		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a)
+		bg
 	)
 
 	for node in root_node.children:
@@ -117,12 +116,12 @@ func update() -> void:
 
 
 func _redraw() -> void:
-	var bg:= Oklab.linear_to_oklab(background_color.srgb_to_linear())
+	var bg:= background_color.get_oklab_pma()
 	RenderingServer.texture_drawable_blit_rect(
 		[texture],
 		Rect2i(Vector2i.ZERO, Vector2i(width, height)),
 		material,
-		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a),
+		bg,
 		[dummy_source]
 	)
 
@@ -134,17 +133,24 @@ func _on_size_changed() -> void:
 	if not initialized:
 		return
 
-	var bg:= Oklab.linear_to_oklab(background_color.srgb_to_linear())
+	var bg:= background_color.get_oklab_pma()
 	var new_texture:= RenderingServer.texture_drawable_create(
 		width,
 		height,
 		RenderingServer.TEXTURE_DRAWABLE_FORMAT_RGBA8,
-		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a)
+		bg
 	)
 
 	RenderingServer.texture_replace(texture, new_texture)
 
 	update()
+
+
+func _on_background_color_changed() -> void:
+	if not initialized:
+		return
+
+	_redraw()
 
 
 func _on_node_material_parameter_changed(param_names: Array) -> void:

@@ -38,10 +38,11 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		outline_width = value
 		material_parameters_changed.emit([&"shape_outline_width"])
 
-@export var outline_color:= Color.BLACK:
+@export var outline_color:= OklchColor.new():
 	set(value):
 		outline_color = value
-		material_parameters_changed.emit([&"shape_color"])
+		if outline_color != null:
+			outline_color.changed.connect(_on_fill_or_outline_color_changed)
 
 
 @export_group("Fill", "fill")
@@ -66,10 +67,11 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		fill_mode = value
 		material_parameters_changed.emit([&"shape_draw_mode", &"draw_mode_data"])
 
-@export var fill_color:= Color.WHITE:
+@export var fill_color:= OklchColor.new():
 	set(value):
 		fill_color = value
-		material_parameters_changed.emit([&"shape_color"])
+		if fill_color != null:
+			fill_color.changed.connect(_on_fill_or_outline_color_changed)
 
 @export_range(0, 10, 0.01, "or_greater", "prefer_slider") var smoothing:= 2.8:
 	set(value):
@@ -106,6 +108,8 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 func _init() -> void:
 	instance_count = (fill_enabled as int) + (outline_enabled as int)
+	outline_color.changed.connect(_on_fill_or_outline_color_changed)
+	fill_color.changed.connect(_on_fill_or_outline_color_changed)
 	gradient.changed.connect(_on_gradient_changed)
 	gradient.stop_count_changed.connect(_on_gradient_stop_count_changed)
 
@@ -148,6 +152,10 @@ func emit_shape_changed() -> void:
 		&"shape_smoothing",
 		&"shape_rounding",
 	])
+
+
+func _on_fill_or_outline_color_changed() -> void:
+	material_parameters_changed.emit([&"shape_color"])
 
 
 func _on_gradient_changed() -> void:
@@ -203,11 +211,11 @@ func _set_parameter(
 			param.encode_float(instance_index * 4, width)
 
 		&"shape_color":
-			var color := outline_color if not fill_enabled or second_instance else fill_color
-			color = Oklab.linear_to_oklab(color.srgb_to_linear())
-			param.encode_float(instance_index * 16 + 0, color.r * color.a)
-			param.encode_float(instance_index * 16 + 4, color.g * color.a)
-			param.encode_float(instance_index * 16 + 8, color.b * color.a)
+			var oklch := outline_color if not fill_enabled or second_instance else fill_color
+			var color = oklch.get_oklab_pma()
+			param.encode_float(instance_index * 16 + 0, color.r)
+			param.encode_float(instance_index * 16 + 4, color.g)
+			param.encode_float(instance_index * 16 + 8, color.b)
 			param.encode_float(instance_index * 16 + 12, color.a)
 
 		&"shape_smoothing":

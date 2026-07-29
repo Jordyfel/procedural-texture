@@ -15,11 +15,11 @@ var size_cache:= 0
 func get_colors() -> PackedFloat32Array:
 	var colors_:= PackedFloat32Array()
 	for color in colors:
-		var oklab:= Oklab.oklch_to_oklab(Color(color.l, color.c, color.h, color.a))
-		colors_.push_back(oklab.r * oklab.a)
-		colors_.push_back(oklab.g * oklab.a)
-		colors_.push_back(oklab.b * oklab.a)
-		colors_.push_back(oklab.a)
+		var oklab_pma:= color.get_oklab_pma()
+		colors_.push_back(oklab_pma.r)
+		colors_.push_back(oklab_pma.g)
+		colors_.push_back(oklab_pma.b)
+		colors_.push_back(oklab_pma.a)
 
 	return colors_
 

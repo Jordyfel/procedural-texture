@@ -2,53 +2,48 @@
 class_name OklchColor
 extends Resource
 
-@export var color: Color:
+var setting:= false
+
+@export_custom(PROPERTY_HINT_NONE, "", PROPERTY_USAGE_EDITOR) var color: Color:
+	get:
+		var oklch:= Color(l, c, h, a)
+		return Oklab.oklab_to_linear(Oklab.oklch_to_oklab(oklch)).linear_to_srgb()
 	set(value):
 		color = value
-		set_oklch()
+		var oklch:= Oklab.oklab_to_oklch(Oklab.linear_to_oklab(value.srgb_to_linear()))
+		setting = true
+		l = oklch.r
+		c = oklch.g
+		h = oklch.b
+		a = oklch.a
+		setting = false
 		emit_changed()
 
 
 @export_range(0.0, 1.0, 0.01) var l:= 1.0:
 	set(value):
 		l = value
-		set_color()
-		emit_changed()
+		if not setting:
+			emit_changed()
 
 @export_range(0.0, 0.4, 0.01) var c:= 0.0:
 	set(value):
 		c = value
-		set_color()
-		emit_changed()
+		if not setting:
+			emit_changed()
 
 @export_range(0.0, 360.0, 0.1) var h:= 0.0:
 	set(value):
 		h = value
-		set_color()
-		emit_changed()
+		if not setting:
+			emit_changed()
 
 @export_range(0.0, 1.0, 0.001) var a:= 1.0:
 	set(value):
 		a = value
-		set_color()
-		emit_changed()
+		if not setting:
+			emit_changed()
 
 
-func set_oklch() -> void:
-	var oklch:= Oklab.oklab_to_oklch(Oklab.linear_to_oklab(color.srgb_to_linear()))
-
-	if not is_equal_approx(l, oklch.r):
-		l = oklch.r
-	if not is_equal_approx(c, oklch.g):
-		c = oklch.g
-	if not is_equal_approx(h, oklch.b):
-		h = oklch.b
-	if not is_equal_approx(a, oklch.a):
-		a = oklch.a
-
-
-func set_color() -> void:
-	var oklch:= Color(l, c, h, a)
-	var new_color = Oklab.oklab_to_linear(Oklab.oklch_to_oklab(oklch)).linear_to_srgb()
-	if not color.is_equal_approx(new_color):
-		color = new_color
+func get_oklab_pma() -> Color:
+	return Oklab.oklch_to_oklab(Color(l * a, c * a, h * a, a))
