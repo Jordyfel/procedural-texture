@@ -56,7 +56,7 @@ func _initialize() -> void:
 		width,
 		height,
 		RenderingServer.TEXTURE_DRAWABLE_FORMAT_RGBA8,
-		bg
+		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a)
 	)
 
 	for node in root_node.children:
@@ -122,7 +122,7 @@ func _redraw() -> void:
 		[texture],
 		Rect2i(Vector2i.ZERO, Vector2i(width, height)),
 		material,
-		bg,
+		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a),
 		[dummy_source]
 	)
 
@@ -139,7 +139,7 @@ func _on_size_changed() -> void:
 		width,
 		height,
 		RenderingServer.TEXTURE_DRAWABLE_FORMAT_RGBA8,
-		bg
+		Color(bg.r * bg.a, bg.g * bg.a, bg.b * bg.a, bg.a)
 	)
 
 	RenderingServer.texture_replace(texture, new_texture)
