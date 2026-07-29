@@ -2,7 +2,7 @@
 class_name EquilateralTriangleShape
 extends TextureNodeShape
 
-@export_range(0, 512, 0.01, "or_greater", "prefer_slider") var radius:= 20.0:
+@export_range(0, 512, 0.01, "or_greater") var radius:= 20.0:
 	set(value):
 		radius = value
 		material_parameters_changed.emit([&"shape_rect", &"shape_smoothing", &"shape_rounding"])

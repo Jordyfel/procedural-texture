@@ -2,17 +2,17 @@
 class_name IsoscelesTrapezoidShape
 extends TextureNodeShape
 
-@export_range(0, 100, 0.01, "or_greater", "prefer_slider") var top_length:= 20.0:
+@export_range(0, 100, 0.01, "or_greater") var top_length:= 20.0:
 	set(value):
 		top_length = value
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
 
-@export_range(0, 100, 0.01, "or_greater", "prefer_slider") var bottom_length:= 40.0:
+@export_range(0, 100, 0.01, "or_greater") var bottom_length:= 40.0:
 	set(value):
 		bottom_length = value
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
 
-@export_range(0, 100, 0.01, "or_greater", "prefer_slider") var height:= 10.0:
+@export_range(0, 100, 0.01, "or_greater") var height:= 10.0:
 	set(value):
 		height = value
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])

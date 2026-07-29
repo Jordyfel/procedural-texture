@@ -33,7 +33,7 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		instance_count += change
 		instance_count_changed.emit(change)
 
-@export_range(0, 20, 0.01, "or_greater", "prefer_slider") var outline_width:= 2.0:
+@export_range(0, 20, 0.01, "or_greater") var outline_width:= 2.0:
 	set(value):
 		outline_width = value
 		material_parameters_changed.emit([&"shape_outline_width"])
@@ -73,12 +73,12 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		if fill_color != null:
 			fill_color.changed.connect(_on_fill_or_outline_color_changed)
 
-@export_range(0, 10, 0.01, "or_greater", "prefer_slider") var smoothing:= 2.8:
+@export_range(0, 10, 0.01, "or_greater") var smoothing:= 2.8:
 	set(value):
 		smoothing = value
 		material_parameters_changed.emit([&"shape_smoothing"])
 
-@export_range(0, 100, 0.01, "or_greater", "prefer_slider") var rounding:= 0.0:
+@export_range(0, 100, 0.01, "or_greater") var rounding:= 0.0:
 	set(value):
 		rounding = value
 		material_parameters_changed.emit([&"shape_rounding"])
@@ -100,7 +100,7 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		radial_gradient_origin = value
 		material_parameters_changed.emit([&"draw_mode_data"])
 
-@export_range(0, 1.0, 0.001, "or_greater", "prefer_slider") var radial_gradient_radius:= 0.5:
+@export_range(0, 1.0, 0.001, "or_greater") var radial_gradient_radius:= 0.5:
 	set(value):
 		radial_gradient_radius = value
 		material_parameters_changed.emit([&"draw_mode_data"])
