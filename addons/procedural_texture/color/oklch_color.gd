@@ -1,5 +1,5 @@
 @tool
-class_name OklabStop
+class_name OklchColor
 extends Resource
 
 @export var color: Color:
@@ -31,12 +31,6 @@ extends Resource
 	set(value):
 		a = value
 		set_color()
-		emit_changed()
-
-
-@export_range(0.0, 1.0, 0.001) var stop:= 0.0:
-	set(value):
-		stop = value
 		emit_changed()
 
 

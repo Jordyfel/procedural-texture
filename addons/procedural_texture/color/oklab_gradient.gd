@@ -6,27 +6,28 @@ signal stop_count_changed
 
 @export_tool_button("Refresh") var refresh_func:= _refresh
 
-@export var stops: Array[OklabStop] = []
+@export var colors: Array[OklchColor] = []
+@export var stops:= PackedFloat32Array()
 
 var size_cache:= 0
 
 
 func get_colors() -> PackedFloat32Array:
-	var colors:= PackedFloat32Array()
-	for stop in stops:
-		var oklab:= Oklab.oklch_to_oklab(Color(stop.l, stop.c, stop.h, stop.a))
-		colors.push_back(oklab.r * oklab.a)
-		colors.push_back(oklab.g * oklab.a)
-		colors.push_back(oklab.b * oklab.a)
-		colors.push_back(oklab.a)
+	var colors_:= PackedFloat32Array()
+	for color in colors:
+		var oklab:= Oklab.oklch_to_oklab(Color(color.l, color.c, color.h, color.a))
+		colors_.push_back(oklab.r * oklab.a)
+		colors_.push_back(oklab.g * oklab.a)
+		colors_.push_back(oklab.b * oklab.a)
+		colors_.push_back(oklab.a)
 
-	return colors
+	return colors_
 
 
 func get_stops() -> PackedFloat32Array:
 	var stops_:= PackedFloat32Array()
 	for stop in stops:
-		stops_.push_back(stop.stop)
+		stops_.push_back(stop)
 
 	return stops_
 
@@ -37,12 +38,13 @@ func _notification(what: int) -> void:
 
 
 func _refresh() -> void:
-	if stops.size() == size_cache:
+	if colors.size() == size_cache:
+		emit_changed()
 		return
 
-	size_cache = stops.size()
-	for stop in stops:
-		if stop != null and not stop.changed.is_connected(emit_changed):
-			stop.changed.connect(emit_changed)
+	size_cache = colors.size()
+	for color in colors:
+		if color != null and not color.changed.is_connected(emit_changed):
+			color.changed.connect(emit_changed)
 
 	stop_count_changed.emit()
