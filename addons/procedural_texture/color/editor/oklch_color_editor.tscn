@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://nhmiq68eakxh"]
+
+[ext_resource type="Script" uid="uid://dbnfk177m2f8x" path="res://addons/procedural_texture/color/editor/oklch_color_editor.gd" id="1_7wpf2"]
+[ext_resource type="Shader" uid="uid://bur5uhs6jssy3" path="res://addons/procedural_texture/color/editor/oklch_color_picker.gdshader" id="2_tyy6o"]
+[ext_resource type="Script" uid="uid://darr1s84rm8n" path="res://addons/procedural_texture/color/oklch_color.gd" id="3_u0f3b"]
+[ext_resource type="Script" uid="uid://b5ogxb8e5cmdg" path="res://addons/procedural_texture/texture_node.gd" id="4_xtvmm"]
+[ext_resource type="Script" uid="uid://bc4v7ap0o4u6n" path="res://addons/procedural_texture/procedural_texture.gd" id="5_84qmf"]
+[ext_resource type="Shader" uid="uid://cki66x75vn1uk" path="res://addons/procedural_texture/shape.gdshader" id="6_r5tas"]
+
+[sub_resource type="Resource" id="Resource_u0f3b"]
+script = ExtResource("3_u0f3b")
+l = 0.65356666
+c = 0.053173292
+h = 23.250538
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wpf2"]
+shader = ExtResource("2_tyy6o")
+shader_parameter/oklch_color = Vector4(0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_1sfqk"]
+script = ExtResource("3_u0f3b")
+
+[sub_resource type="Resource" id="Resource_1kodc"]
+script = ExtResource("4_xtvmm")
+
+[sub_resource type="Texture2D" id="Texture2D_tyy6o"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("5_84qmf")
+height = 512
+width = 512
+background_color = SubResource("Resource_1sfqk")
+root_node = SubResource("Resource_1kodc")
+shader = ExtResource("6_r5tas")
+metadata/_custom_type_script = "uid://bc4v7ap0o4u6n"
+
+[node name="OklchColorEditor" type="EditorProperty" unique_id=966081832]
+offset_right = 176.0
+offset_bottom = 128.0
+script = ExtResource("1_7wpf2")
+test_color = SubResource("Resource_u0f3b")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1839256545]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_7wpf2")
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("Texture2D_tyy6o")
+expand_mode = 3
+stretch_mode = 5

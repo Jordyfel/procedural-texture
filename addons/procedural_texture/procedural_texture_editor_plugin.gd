@@ -3,6 +3,7 @@ class_name ProceduralTextureEditorPlugin
 extends EditorPlugin
 
 var editor: ProceduralTextureEditor
+var oklch_inspector_plugin: OklchColorInspectorPlugin
 
 
 func _enter_tree() -> void:
@@ -10,11 +11,16 @@ func _enter_tree() -> void:
 	add_dock(editor)
 	editor.close()
 
+	#oklch_inspector_plugin = OklchColorInspectorPlugin.new()
+	#add_inspector_plugin(oklch_inspector_plugin)
+
 
 func _exit_tree() -> void:
 	remove_dock(editor)
 	editor.queue_free()
 	editor = null
+
+	#remove_inspector_plugin(oklch_inspector_plugin)
 
 
 func _get_plugin_name() -> String:

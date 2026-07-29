@@ -32,7 +32,7 @@ var setting:= false
 		if not setting:
 			emit_changed()
 
-@export_range(0.0, 360.0, 0.1) var h:= 0.0:
+@export_range(-180.0, 360.0, 0.1) var h:= 0.0:
 	set(value):
 		h = value
 		if not setting:
@@ -46,4 +46,5 @@ var setting:= false
 
 
 func get_oklab_pma() -> Color:
-	return Oklab.oklch_to_oklab(Color(l * a, c * a, h * a, a))
+	var oklab:= Oklab.oklch_to_oklab(Color(l, c, h, a))
+	return Color(oklab.r * oklab.a, oklab.g * oklab.a, oklab.b * oklab.a, oklab.a)
