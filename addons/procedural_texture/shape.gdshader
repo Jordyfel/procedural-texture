@@ -181,7 +181,7 @@ float get_shape_signed_distance(vec2 uv, int index) {
 			vec2 first = vec2(shape_data[data_start], shape_data[data_start + 1]);
 			float d = dot(p - first, p - first);
 			float s = 1.0;
-			for (int i = data_start, j = data_count - 2; i < data_start + data_count; j = i, i += 2) {
+			for (int i = data_start, j = data_start + data_count - 2; i < data_start + data_count; j = i, i += 2) {
 				vec2 vj = vec2(shape_data[j], shape_data[j + 1]);
 				vec2 vi = vec2(shape_data[i], shape_data[i + 1]);
 				vec2 e = vj - vi;
