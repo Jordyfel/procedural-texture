@@ -208,9 +208,16 @@ func _set_material_parameter(param_name: StringName) -> void:
 
 		var node:= root_node.children[node_index] as TextureNodeShape
 
-		if not node.fill_enabled and not node.outline_enabled:
+		var break_outer:= false
+		while not node.fill_enabled and not node.outline_enabled:
 			node_index -= 1
+			if node_index < 0:
+				break_outer = true
+				break
 			node = root_node.children[node_index]
+
+		if break_outer:
+			break
 
 		node._set_parameter(param_name, param, instance_index, second_instance, size, slice_accums)
 
