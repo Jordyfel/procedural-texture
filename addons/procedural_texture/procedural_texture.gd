@@ -78,7 +78,8 @@ func _notification(what: int) -> void:
 		NOTIFICATION_PREDELETE:
 			RenderingServer.free_rid(dummy_source)
 			RenderingServer.free_rid(material)
-			RenderingServer.free_rid(texture)
+			if initialized:
+				RenderingServer.free_rid(texture)
 
 
 func add_shape(shape: TextureNodeShape.Shape) -> String:
