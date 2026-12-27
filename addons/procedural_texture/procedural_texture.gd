@@ -14,6 +14,10 @@ extends Texture2D
 
 @export var background_color:= OklchColor.new():
 	set(value):
+		if background_color == value:
+			return
+		if background_color != null:
+			background_color.changed.disconnect(_on_background_color_changed)
 		background_color = value
 		if background_color != null:
 			background_color.changed.connect(_on_background_color_changed)
@@ -97,7 +101,10 @@ func add_shape(shape: TextureNodeShape.Shape) -> String:
 
 
 func remove_node(index: int) -> void:
-	instance_count -= root_node.children[index].instance_count
+	var node:= root_node.children[index]
+	node.instance_count_changed.disconnect(_on_node_instance_count_changed)
+	node.material_parameters_changed.disconnect(_on_node_material_parameter_changed)
+	instance_count -= node.instance_count
 	root_node.children.remove_at(index)
 	update()
 

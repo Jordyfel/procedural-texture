@@ -4,6 +4,10 @@ extends EditorProperty
 
 @export var test_color:= OklchColor.new():
 	set(value):
+		if test_color == value:
+			return
+		if test_color != null:
+			test_color.changed.disconnect(_on_test_color_changed)
 		test_color = value
 		if test_color != null:
 			test_color.changed.connect(_on_test_color_changed)

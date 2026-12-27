@@ -40,8 +40,12 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 @export var outline_color:= OklchColor.new():
 	set(value):
+		if outline_color == value:
+			return
+		if outline_color != null and outline_color != fill_color:
+			outline_color.changed.disconnect(_on_fill_or_outline_color_changed)
 		outline_color = value
-		if outline_color != null:
+		if outline_color != null and not outline_color.changed.is_connected(_on_fill_or_outline_color_changed):
 			outline_color.changed.connect(_on_fill_or_outline_color_changed)
 
 
@@ -69,8 +73,12 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 @export var fill_color:= OklchColor.new():
 	set(value):
+		if fill_color == value:
+			return
+		if fill_color != null and fill_color != outline_color:
+			fill_color.changed.disconnect(_on_fill_or_outline_color_changed)
 		fill_color = value
-		if fill_color != null:
+		if fill_color != null and not fill_color.changed.is_connected(_on_fill_or_outline_color_changed):
 			fill_color.changed.connect(_on_fill_or_outline_color_changed)
 
 @export_range(0.001, 10, 0.01, "or_greater") var smoothing:= 2.8:
@@ -85,6 +93,11 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 @export var gradient:= OklabGradient.new():
 	set(value):
+		if gradient == value:
+			return
+		if gradient != null:
+			gradient.changed.disconnect(_on_gradient_changed)
+			gradient.stop_count_changed.disconnect(_on_gradient_stop_count_changed)
 		gradient = value
 		if gradient != null:
 			gradient.changed.connect(_on_gradient_changed)
