@@ -4,7 +4,7 @@ extends TextureNodeShape
 
 @export var rect:= Vector2(10, 10):
 	set(value):
-		rect = value
+		rect = value.max(Vector2(0.001, 0.001))
 		emit_shape_changed()
 
 

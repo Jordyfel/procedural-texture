@@ -2,9 +2,9 @@
 class_name CircleShape
 extends TextureNodeShape
 
-@export_range(0, 512, 0.01, "or_greater") var radius:= 10.0:
+@export_range(0.001, 512, 0.01, "or_greater") var radius:= 10.0:
 	set(value):
-		radius = value
+		radius = maxf(value, 0.001)
 		material_parameters_changed.emit([&"shape_rect", &"shape_smoothing", &"shape_rounding"])
 
 

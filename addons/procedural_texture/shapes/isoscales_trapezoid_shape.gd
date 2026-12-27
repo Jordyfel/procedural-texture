@@ -4,17 +4,17 @@ extends TextureNodeShape
 
 @export_range(0, 100, 0.01, "or_greater") var top_length:= 20.0:
 	set(value):
-		top_length = value
+		top_length = maxf(value, 0.0)
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
 
 @export_range(0, 100, 0.01, "or_greater") var bottom_length:= 40.0:
 	set(value):
-		bottom_length = value
+		bottom_length = maxf(value, 0.0)
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
 
-@export_range(0, 100, 0.01, "or_greater") var height:= 10.0:
+@export_range(0.001, 100, 0.01, "or_greater") var height:= 10.0:
 	set(value):
-		height = value
+		height = maxf(value, 0.001)
 		material_parameters_changed.emit([&"shape_rect", &"shape_data"])
 
 

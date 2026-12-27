@@ -2,14 +2,14 @@
 class_name ParallelogramShape
 extends TextureNodeShape
 
-@export_range(0, 100, 0.01, "or_greater") var width:= 20.0:
+@export_range(0.001, 100, 0.01, "or_greater") var width:= 20.0:
 	set(value):
-		width = value
+		width = maxf(value, 0.001)
 		emit_shape_changed()
 
-@export_range(0, 100, 0.01, "or_greater") var height:= 20.0:
+@export_range(0.001, 100, 0.01, "or_greater") var height:= 20.0:
 	set(value):
-		height = value
+		height = maxf(value, 0.001)
 		emit_shape_changed()
 
 @export_range(-0.5, 0.5, 0.001, "or_greater") var skew:= 0.25:

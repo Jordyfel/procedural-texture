@@ -35,7 +35,7 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 @export_range(0, 20, 0.01, "or_greater") var outline_width:= 2.0:
 	set(value):
-		outline_width = value
+		outline_width = maxf(value, 0.0)
 		material_parameters_changed.emit([&"shape_outline_width"])
 
 @export var outline_color:= OklchColor.new():
@@ -73,14 +73,14 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 		if fill_color != null:
 			fill_color.changed.connect(_on_fill_or_outline_color_changed)
 
-@export_range(0, 10, 0.01, "or_greater") var smoothing:= 2.8:
+@export_range(0.001, 10, 0.01, "or_greater") var smoothing:= 2.8:
 	set(value):
-		smoothing = value
+		smoothing = maxf(value, 0.001)
 		material_parameters_changed.emit([&"shape_smoothing"])
 
 @export_range(0, 100, 0.01, "or_greater") var rounding:= 0.0:
 	set(value):
-		rounding = value
+		rounding = maxf(value, 0.0)
 		material_parameters_changed.emit([&"shape_rounding"])
 
 @export var gradient:= OklabGradient.new():
@@ -102,7 +102,7 @@ enum FillMode {SOLID_COLOR, DISTANCE_GRADIENT, LINEAR_GRADIENT, RADIAL_GRADIENT}
 
 @export_range(0, 1.0, 0.001, "or_greater") var radial_gradient_radius:= 0.5:
 	set(value):
-		radial_gradient_radius = value
+		radial_gradient_radius = maxf(value, 0.0)
 		material_parameters_changed.emit([&"draw_mode_data"])
 
 
