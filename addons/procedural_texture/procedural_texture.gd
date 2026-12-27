@@ -2,14 +2,14 @@
 class_name ProceduralTexture
 extends Texture2D
 
-@export var height:= 2:
+@export_range(2, 2048, 1) var height:= 2:
 	set(value):
-		height = value
+		height = clampi(value, 2, 2048)
 		_on_size_changed()
 
-@export var width:= 2:
+@export_range(2, 2048, 1) var width:= 2:
 	set(value):
-		width = value
+		width = clampi(value, 2, 2048)
 		_on_size_changed()
 
 @export var background_color:= OklchColor.new():
