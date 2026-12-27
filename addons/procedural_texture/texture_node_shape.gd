@@ -251,15 +251,17 @@ func _set_parameter(
 			param.encode_s32(instance_index * 4, data_count)
 
 		&"gradient_first_stop":
-			var stop_count:= gradient.stops.size()
+			var stop_count:= gradient.get_stop_count() if gradient != null \
+					else 1
 			# If outline instance, record a slice to previous instances data.
 			var offset:= 0 if not second_instance else -stop_count
 			var first_stop: int = slice_accums.get_or_add(&"stop_count", 0)
 			param.encode_s32(instance_index * 4, first_stop + offset)
-			slice_accums[&"stop_count"] = first_stop + offset + gradient.stops.size()
+			slice_accums[&"stop_count"] = first_stop + offset + stop_count
 
 		&"gradient_stop_count":
-			var stop_count:= gradient.stops.size()
+			var stop_count:= gradient.get_stop_count() if gradient != null \
+					else 1
 			param.encode_s32(instance_index * 4, stop_count)
 
 		&"gradient_colors":
@@ -267,7 +269,8 @@ func _set_parameter(
 				return
 
 			var first_stop: int = slice_accums.get_or_add(&"stop_count", 0)
-			var colors:= gradient.get_colors()
+			var colors:= gradient.get_colors() if gradient != null \
+					else PackedFloat32Array([1.0, 0.0, 0.0, 1.0])
 			for i in colors.size():
 				param.encode_float(first_stop * 16 + i * 4, colors[i])
 			@warning_ignore("integer_division")
@@ -278,7 +281,8 @@ func _set_parameter(
 				return
 
 			var first_stop: int = slice_accums.get_or_add(&"stop_count", 0)
-			var stops:= gradient.get_stops()
+			var stops:= gradient.get_stops() if gradient != null \
+					else PackedFloat32Array([0.0])
 			for i in stops.size():
 				param.encode_float(first_stop * 4 + i * 4, stops[i])
 			slice_accums[&"stop_count"] = first_stop + stops.size()

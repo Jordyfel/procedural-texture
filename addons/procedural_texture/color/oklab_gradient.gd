@@ -12,7 +12,30 @@ signal stop_count_changed
 var size_cache:= 0
 
 
+func _is_valid() -> bool:
+	if stops.is_empty() or colors.size() != stops.size():
+		return false
+
+	for color in colors:
+		if color == null:
+			return false
+
+	return true
+
+
+func get_stop_count() -> int:
+	# TODO: Handle invalid/empty gradients properly in OklabGradient.
+	if not _is_valid():
+		return 1
+
+	return stops.size()
+
+
 func get_colors() -> PackedFloat32Array:
+	# TODO: Handle invalid/empty gradients properly in OklabGradient.
+	if not _is_valid():
+		return PackedFloat32Array([1.0, 0.0, 0.0, 1.0])
+
 	var colors_:= PackedFloat32Array()
 	for color in colors:
 		var oklab_pma:= color.get_oklab_pma()
@@ -25,6 +48,10 @@ func get_colors() -> PackedFloat32Array:
 
 
 func get_stops() -> PackedFloat32Array:
+	# TODO: Handle invalid/empty gradients properly in OklabGradient.
+	if not _is_valid():
+		return PackedFloat32Array([0.0])
+
 	var stops_:= PackedFloat32Array()
 	for stop in stops:
 		stops_.push_back(stop)
