@@ -67,7 +67,7 @@ vec4 blend_premult_alpha(vec4 src, vec4 dst) {
 float outline_mask(float gradient, float width, float smoothing, float offset) {
 	float outline = smoothstep(offset, offset + smoothing, gradient);
 	float outline_inner = width + offset;
-	outline *= smoothstep(outline_inner + smoothing, outline_inner, gradient);
+	outline *= 1.0 - smoothstep(outline_inner, outline_inner + smoothing, gradient);
 	return outline;
 }
 
