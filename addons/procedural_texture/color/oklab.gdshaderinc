@@ -32,6 +32,6 @@ vec3 linear_to_oklab(vec3 color) {
 
 vec3 oklab_to_linear(vec3 color) {
 	vec3 lms_cbrt = OKLAB_TO_LMS_CBRT * color;
-	vec3 lms = pow(lms_cbrt, vec3(3.0));
+	vec3 lms = lms_cbrt * lms_cbrt * lms_cbrt;
 	return LMS_TO_RGB * lms;
 }

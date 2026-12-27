@@ -47,9 +47,9 @@ static func oklab_to_linear(oklab: Color) -> Color:
 	var s_:= oklab.r - 0.0894841775 * oklab.g - 1.2914855480 * oklab.b
 
 	@warning_ignore("shadowed_variable")
-	var l:= pow(l_, 3.0)
-	var m:= pow(m_, 3.0)
-	var s:= pow(s_, 3.0)
+	var l:= l_ * l_ * l_
+	var m:= m_ * m_ * m_
+	var s:= s_ * s_ * s_
 
 	return Color(
 		+4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,

@@ -245,6 +245,7 @@ void blit() {
 
 	color.rgb /= color.a;
 	color.rgb = oklab_to_linear(color.rgb);
+	color.rgb = max(color.rgb, vec3(0.0));
 	color.rgb = linear_to_srgb(color.rgb);
 	color.rgb *= color.a;
 
