@@ -3,22 +3,11 @@ class_name OklchColorInspectorPlugin
 extends EditorInspectorPlugin
 
 
-func _can_handle(_object: Object) -> bool:
-	return true
+func _can_handle(object: Object) -> bool:
+	return object is OklchColor
 
 
-func _parse_property(
-	object: Object,
-	_type: Variant.Type,
-	name: String,
-	_hint_type: PropertyHint,
-	_hint_string: String,
-	_usage_flags: int,
-	_wide: bool
-) -> bool:
-	var oklch_color:= object as OklchColor
-	#if oklch_color != null:
-		#add_property_editor(name, OklchColorEditor.new())
-		#return true
-
-	return false
+func _parse_begin(object: Object) -> void:
+	var editor:= load("uid://nhmiq68eakxh").instantiate() as OklchColorEditor
+	editor.set_color(object as OklchColor)
+	add_custom_control(editor)

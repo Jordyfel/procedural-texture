@@ -11,8 +11,8 @@ func _enter_tree() -> void:
 	add_dock(editor)
 	editor.close()
 
-	#oklch_inspector_plugin = OklchColorInspectorPlugin.new()
-	#add_inspector_plugin(oklch_inspector_plugin)
+	oklch_inspector_plugin = OklchColorInspectorPlugin.new()
+	add_inspector_plugin(oklch_inspector_plugin)
 
 
 func _exit_tree() -> void:
@@ -20,7 +20,7 @@ func _exit_tree() -> void:
 	editor.queue_free()
 	editor = null
 
-	#remove_inspector_plugin(oklch_inspector_plugin)
+	remove_inspector_plugin(oklch_inspector_plugin)
 
 
 func _get_plugin_name() -> String:
