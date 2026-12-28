@@ -1,4 +1,5 @@
 addons/procedural_texture/test/
+.vscode/
 
 # Godot 4+ specific ignores
 .godot/
